@@ -173,3 +173,5 @@ header.wrap{position:relative}
 .stmt span{display:inline-block}
 .event-notes{list-style:none;font-size:13px;margin:0 0 14px;display:grid;gap:2px}
 .event-notes li::before{content:"・"}
+.event h3.ev-title{font-family:var(--font-en);font-weight:400;letter-spacing:.12em}
+.event .ev-kind{font-family:var(--font-ja);font-size:15px;letter-spacing:.3em;margin:2px 0 6px}
