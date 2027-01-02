@@ -175,3 +175,11 @@ header.wrap{position:relative}
 .event-notes li::before{content:"・"}
 .event h3.ev-title{font-family:var(--font-en);font-weight:400;letter-spacing:.12em}
 .event .ev-kind{font-family:var(--font-ja);font-size:15px;letter-spacing:.3em;margin:2px 0 6px}
+/* 告知画像の横スワイプ */
+.swipe{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:0;margin:6px 0 0;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.swipe::-webkit-scrollbar{display:none}
+.swipe img{flex:0 0 100%;width:100%;scroll-snap-align:start}
+.swipe-dots{display:flex;justify-content:center;gap:6px;margin:10px 0 4px}
+.swipe-dots span{width:6px;height:6px;border-radius:50%;background:var(--line)}
+.swipe-dots span.on{background:var(--pink)}
+.swipe-hint{text-align:center;font-size:11px;color:var(--muted);margin:0 0 16px}

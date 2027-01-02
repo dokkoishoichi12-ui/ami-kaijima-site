@@ -54,7 +54,15 @@
       <h3 class="ev-title">AMI KAIJIMA OPENDAY</h3>
       <p class="ev-kind" data-en="Portraits">似 顔 絵</p>
       <p class="sub" data-en="Jan 9 (Sat) &amp;amp; 10 (Sun), 2027 / Free admission">2027.1.9(土)・1.10(日)/入場無料</p>
-      <img class="event-img" src="img/openday-0109-1.webp" alt="AMI KAIJIMA OPENDAY 似顔絵の告知画像" width="1080" height="1350">
+      <div class="swipe" id="swipe">
+        <img src="img/openday-0109-1.webp" alt="AMI KAIJIMA OPENDAY 似顔絵の告知画像" width="1080" height="1350">
+        <img src="img/openday-0109-2.webp" alt="① 背景の思考迷路を選ぶ" width="1080" height="1350" loading="lazy">
+        <img src="img/openday-0109-3.webp" alt="② 対話しながら海島が目の前で描きます" width="1080" height="1350" loading="lazy">
+        <img src="img/openday-0109-4.webp" alt="③ 完成 その場でお渡しします" width="1080" height="1350" loading="lazy">
+        <img src="img/openday-0109-5.webp" alt="会場と日時" width="1080" height="1350" loading="lazy">
+      </div>
+      <div class="swipe-dots" id="swipeDots" aria-hidden="true"></div>
+      <p class="swipe-hint" data-en="Swipe sideways to see more →">横にスワイプすると続きが見られます →</p>
       <ol class="steps">
         <li data-en="Choose a Shikou Meiro (Thought Maze) background you like">好きな背景の思考迷路を選びます</li>
         <li data-en="In the middle of the paper you chose, Kaijima draws your portrait on the spot (30 min)">選んだ紙の真ん中に、その場で海島が似顔絵を描きます(30分)</li>
@@ -235,6 +243,21 @@
 
 <footer>© 2026 AMI KAIJIMA / 海島亜美</footer>
 <script src="i18n.js"></script>
+<script>
+// 告知画像の横スワイプ:いま何枚目かを点で表示
+(() => {
+  const sw = document.getElementById('swipe'), dots = document.getElementById('swipeDots');
+  if (!sw) return;
+  const n = sw.children.length;
+  dots.innerHTML = '<span></span>'.repeat(n);
+  const mark = () => {
+    const i = Math.round(sw.scrollLeft / sw.clientWidth);
+    [...dots.children].forEach((d, k) => d.classList.toggle('on', k === i));
+  };
+  sw.addEventListener('scroll', () => requestAnimationFrame(mark), { passive: true });
+  mark();
+})();
+</script>
 <script>
 // Open Day の予約:Google スプレッドシートから枠を読み込み、日にち→時間の順に選んでもらう
 (() => {
